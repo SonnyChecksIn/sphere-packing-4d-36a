@@ -1,0 +1,11 @@
+=== Tao Row 36a Independent C99 + GMP + 256-bit MPFR Verifier ===
+Certificate: work/full_no1_push/cert_36a_m9.json
+[Layer 0 GMP]    PASS | exact=0.633338968078 <= claimed=0.633338969 (< 0.636108)
+[Layer 1 LDL^T]  PASS | 17 exact GMP blocks strictly PD | min_pivot=1.634e-10
+[Layer 2 Taylor] PASS | Q(w) > 0 (cells=5156, min_lb=4.685e-07) | -P(rho1+t) > 0 (cells=918, min_lb=2.623e-02)
+[Layer 3 Pair]   PASS | MPFR-256 cells=1693, max_depth=12, max_ub=-1.796e-07 (< 0)
+[Layer 4 Short]  PASS | MPFR-256 TM3 cells=16552, max_depth=22, max_ub=-4.742e-08 (< 0)
+[Layer 5 Far]    PASS | MPFR-256 TM3 cells=73661, max_depth=29, max_ub=-1.841e-11 (< 0)
+[Total Time]     190.59s
+RESULT: PASS => UNCONDITIONAL Delta_4 <= 0.633338969
+MAX_RSS_KB=10124

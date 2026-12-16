@@ -1,0 +1,9 @@
+=== C99 GMP + MPFR Adversarial Negative Controls ===
+  [CONTROL PASS] overclaimed_bound (target=Layer 0): exit=1 | VERIFICATION FAILED: Overclaimed bound: claimed < exact_bound
+  [CONTROL PASS] non_psd_block_l2 (target=Layer 1): exit=1 | VERIFICATION FAILED: Exact rational LDL^T failed: non-positive pivot
+  [CONTROL PASS] fourier_negative_tail (target=Layer 2): exit=1 | VERIFICATION FAILED: Q(w) leading coeff <= 0
+  [CONTROL PASS] tail_positive_P (target=Layer 2 (-P)): exit=1 | VERIFICATION FAILED: -P(rho1+t) <= 0 at left endpoint 0
+  [CONTROL PASS] pair_violation_psd (target=Layer 3): exit=1 | VERIFICATION FAILED: Layer 3 Pair: provably positive point
+  [CONTROL PASS] short_cyclic_violation (target=Layer 4): exit=1 | VERIFICATION FAILED: Layer 4 Short: provably positive cyclic triangle detected
+  [CONTROL PASS] far_opposite_violation (target=Layer 5): exit=1 | VERIFICATION FAILED: Layer 5 Far: max depth 48 exceeded
+C99 MPFR negative controls: 7/7 planted mutations deterministically REJECTED.

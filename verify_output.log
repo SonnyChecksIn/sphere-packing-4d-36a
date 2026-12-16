@@ -1,0 +1,25 @@
+=== Tao Row 36a Standalone Exact Verifier (Exact Q + 256-bit Arb) ===
+AST audit: ast.Assert == 0 (PASS)
+Certificate: cert_36a_m9.json (SHA-256: 6b4593b08ac65868048d631ef1cef51e47cd57a3d04e8e9f121d3a8293de9fb6)
+[Layer 0 Exact]  PASS (0.002s) | rho0=9, R/r=16/9, rho1=256/9, beta=1/4, D2=35, L=16
+[Layer 1 LDL^T]  PASS (0.006s) | 17 exact rational blocks strictly PD | min_pivot=1.634e-10
+[Layer 2 Sturm]  PASS (0.080s) | Q(w) > 0 on [0, inf) (0 roots) | P(z) < 0 on [rho1, inf) (0 roots)
+[Layer 3 Pair]   PASS (2.622s) | Arb-256 cells=1697, max_depth=12, max_ub=-1.684e-07 (< 0)
+[Layer 4 Short]  PASS (276.755s) | Arb-256 TM3 cells=16550, max_depth=22, max_ub=-4.742e-08 (< 0)
+[Layer 5 Far]    PASS (459.479s) | Arb-256 TM3 cells=73660, max_depth=29, max_ub=-1.841e-11 (< 0)
+[Exact Bound]    exact=0.633338968078 <= claimed=633338969/1000000000 = 0.633338969
+[Comparison]     Live #1 [CdLS2022] = 0.636108000 | improvement = -0.002769031 (14.38% of gap to D4)
+[Total Time]     738.94s
+
+=== Running Adversarial Negative Controls ===
+  [CONTROL PASS] overclaimed_bound: REJECTED (Overclaimed bound: claimed 632338969/1000000000 (0.632338969000) < exact 0.633338968078)
+  [CONTROL PASS] non_psd_block_l2: REJECTED (Block A^(2) failed exact rational LDL^T PSD check at pivot 0: D[0] = -9.858e-01 <= 0)
+  [CONTROL PASS] fourier_negative_tail: REJECTED (Fourier positivity failed at w=+inf: leading coeff of Q is -627035773997/23372056472032788364370527910091115652909629440000000000 <= 0)
+  [CONTROL PASS] tail_positive_P: REJECTED (Tail negativity failed at z=rho1: -P(rho1) = -1.914e-02 <= 0)
+  [CONTROL PASS] pair_violation_psd: REJECTED ([Layer 3 Pair] Provably positive point at u=18.7222222222: F=[0.04745868022058275272536101947670376556727364048894828746407319744326197465252 +/- 5.33e-78])
+  [CONTROL PASS] short_cyclic_violation: REJECTED ([Layer 4 Short] Max depth 48 exceeded at (23.583333,23.583333,23.583333))
+  [CONTROL PASS] far_opposite_violation: REJECTED ([Layer 5 Far] Max depth 48 exceeded at (25.385481,26.526436,0.000000))
+Negative controls: 7/7 planted mutations deterministically REJECTED.
+
+RESULT: PASS => UNCONDITIONAL Delta_4 <= 633338969/1000000000 = 0.633338969
+MAX_RSS_KB=41232
